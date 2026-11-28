@@ -636,7 +636,7 @@ abstract class _$ActivityFeed extends $AsyncNotifier<List<ActivityEntry>> {
   FutureOr<List<ActivityEntry>> build(String groupId);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<ActivityEntry>>, List<ActivityEntry>>;
     final element =
@@ -647,7 +647,7 @@ abstract class _$ActivityFeed extends $AsyncNotifier<List<ActivityEntry>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
 
@@ -728,7 +728,7 @@ abstract class _$ActivityLoadingMore extends $Notifier<bool> {
   bool build(String groupId);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -738,7 +738,7 @@ abstract class _$ActivityLoadingMore extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
 
