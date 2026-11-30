@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:go_router/go_router.dart';
@@ -294,7 +294,7 @@ class _FloatingNavBar extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     final bottomGap = math.max(20.0, bottomInset + 8);
-    debugPrint('bottom inset: $bottomInset');
+
     return MediaQuery.removePadding(
       context: context,
       removeBottom: true,
