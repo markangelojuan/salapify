@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:salapify/core/theme/app_colors.dart';
+import 'package:salapify/core/widgets/glass_scope.dart';
 
 class CommonTextField extends StatelessWidget {
   final IconData icon;
@@ -41,6 +42,13 @@ class CommonTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<AppColorsExt>()!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    // Translucent style only on glass surfaces (auth card) in light mode.
+    final glass = GlassScope.isActive(context) && !isDark;
+    final fill = glass ? Colors.white.withValues(alpha: 0.38) : colors.surface;
+    final idleBorder =
+        glass ? Colors.white.withValues(alpha: 0.9) : colors.border;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,7 +116,7 @@ class CommonTextField extends StatelessWidget {
               horizontal: 16,
             ),
             filled: true,
-            fillColor: colors.surface,
+            fillColor: fill,
             errorStyle: TextStyle(
               color: colors.error,
               fontSize: 12,
@@ -116,7 +124,7 @@ class CommonTextField extends StatelessWidget {
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide(color: colors.border, width: 1.5),
+              borderSide: BorderSide(color: idleBorder, width: 1.5),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),

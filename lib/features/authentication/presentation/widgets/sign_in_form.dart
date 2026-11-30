@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:salapify/core/theme/app_colors.dart';
 import 'package:salapify/core/widgets/common_button.dart';
-import 'package:salapify/core/widgets/common_text_field.dart';
 import 'package:salapify/core/widgets/common_snackbar.dart';
+import 'package:salapify/core/widgets/common_text_field.dart';
 import 'package:salapify/features/authentication/presentation/controllers/auth_controller.dart';
-import 'package:salapify/router/routes.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salapify/features/authentication/presentation/controllers/guest_controller.dart';
 import 'package:salapify/l10n/app_localizations.dart';
+import 'package:salapify/router/routes.dart';
 
 class SignInForm extends ConsumerStatefulWidget {
   const SignInForm({super.key});
@@ -67,7 +67,6 @@ class _SignInFormState extends ConsumerState<SignInForm> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-
       builder: (sheetCtx) => Theme(
         data: capturedTheme,
         child: StatefulBuilder(
@@ -102,8 +101,9 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                   margin: const EdgeInsets.all(12),
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
                   decoration: BoxDecoration(
-                    color: colors.background,
+                    color: colors.surface,
                     borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: colors.border),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -125,7 +125,7 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                         l10n.authResetPasswordTitle,
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
-                          fontSize: 17,
+                          fontSize: 18,
                           color: colors.textPrimary,
                         ),
                       ),
@@ -140,8 +140,8 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                           width: double.infinity,
                           child: CommonButton(
                             label: l10n.commonDone,
-                            btnColor: colors.textPrimary,
-                            labelColor: colors.background,
+                            btnColor: colors.primary,
+                            labelColor: colors.onPrimary,
                             onPressed: () => Navigator.pop(sheetCtx),
                           ),
                         ),
@@ -153,7 +153,7 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                             children: [
                               Text(
                                 l10n.authResetPasswordPrompt,
-                                style: TextStyle(color: colors.textPrimary),
+                                style: TextStyle(color: colors.textSecondary),
                               ),
                               const SizedBox(height: 16),
                               CommonTextField(
@@ -201,8 +201,8 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                             Expanded(
                               child: CommonButton(
                                 label: l10n.authSendLink,
-                                btnColor: colors.textPrimary,
-                                labelColor: colors.background,
+                                btnColor: colors.primary,
+                                labelColor: colors.onPrimary,
                                 isLoading: isSending,
                                 onPressed: isSending ? null : submit,
                               ),
@@ -315,12 +315,12 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                 padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 4),
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                foregroundColor: colors.textPrimary,
+                foregroundColor: colors.primary,
               ),
               child: Text(
                 l10n.authForgotPassword,
                 style: TextStyle(
-                  color: colors.textPrimary,
+                  color: colors.primary,
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                 ),
@@ -331,8 +331,8 @@ class _SignInFormState extends ConsumerState<SignInForm> {
 
           CommonButton(
                 label: l10n.authSignIn,
-                btnColor: colors.textPrimary,
-                labelColor: colors.background,
+                btnColor: colors.primary,
+                labelColor: colors.onPrimary,
                 isLoading: isEmailSignInLoading,
                 onPressed: authState.isLoading ? null : _submit,
               )
@@ -417,7 +417,7 @@ class _SignInFormState extends ConsumerState<SignInForm> {
               children: [
                 Text(
                   '${l10n.authNotMemberYet} ',
-                  style: TextStyle(color: colors.textPrimary),
+                  style: TextStyle(color: colors.textSecondary, fontSize: 13),
                 ),
                 TextButton(
                   onPressed: () => context.pushNamed(AppRoutes.signUp.name),
@@ -425,9 +425,16 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                     padding: EdgeInsets.zero,
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    foregroundColor: colors.textPrimary,
+                    foregroundColor: colors.primary,
                   ),
-                  child: Text(l10n.authSignUp, style: const TextStyle(fontWeight: FontWeight.w700))
+                  child: Text(
+                    l10n.authSignUp,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: colors.primary,
+                    ),
+                  ),
                 ),
               ],
             ),
