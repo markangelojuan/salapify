@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Brand colors
-  static const primary = const Color(0xFF3E6B4A);
+  static const primary = Color(0xFF3E6B4A);
   static const background = Color(0xFFECE9E9);
 
   static const backgroundGradientStart = Color(0xFFC9EAD9);

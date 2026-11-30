@@ -98,6 +98,11 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = Theme.of(context).extension<AppColorsExt>()!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final strongLine = isDark
+        ? colors.border
+        : colors.textPrimary.withValues(alpha: 0.55);
     final authState = ref.watch(authControllerProvider);
     ref.listen<AsyncValue<void>>(authControllerProvider, (_, state) {
       state.whenOrNull(
@@ -125,8 +130,9 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
             textInputAction: TextInputAction.next,
             label: l10n.authUsernameLabel,
             validator: (value) {
-              if (value == null || value.isEmpty)
+              if (value == null || value.isEmpty) {
                 return l10n.authUsernameRequired;
+              }
               if (value != value.trim()) return l10n.authUsernameNoSpaces;
               if (!RegExp(r'^[a-zA-Z]').hasMatch(value)) {
                 return l10n.authUsernameStartLetter;
@@ -142,7 +148,7 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
               return null;
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           CommonTextField(
             controller: _emailController,
             textInputAction: TextInputAction.next,
@@ -157,7 +163,7 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
               return null;
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           CommonTextField(
             controller: _passwordController,
             textInputAction: TextInputAction.next,
@@ -168,8 +174,9 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
             isPassword: true,
             isPasswordVisible: _isPasswordVisible,
             validator: (value) {
-              if (value == null || value.isEmpty)
+              if (value == null || value.isEmpty) {
                 return l10n.authPasswordRequired;
+              }
               if (value.length < 6) return l10n.authPasswordMinLength;
               return null;
             },
@@ -181,11 +188,11 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
                     ? Icons.visibility_rounded
                     : Icons.visibility_off_rounded,
                 size: 20,
-                color: AppColors.background,
+                color: colors.textSecondary,
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           CommonTextField(
             controller: _confirmPasswordController,
             textInputAction: TextInputAction.done,
@@ -216,7 +223,7 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
                     ? Icons.visibility_rounded
                     : Icons.visibility_off_rounded,
                 size: 20,
-                color: AppColors.background,
+                color: colors.textSecondary,
               ),
             ),
           ),
@@ -226,6 +233,9 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
               Checkbox(
                 value: _isChecked,
                 visualDensity: VisualDensity.compact,
+                activeColor: colors.primary,
+                checkColor: colors.onPrimary,
+                side: BorderSide(color: colors.textSecondary, width: 1.5),
                 onChanged: (value) => setState(() => _isChecked = value!),
               ),
               Expanded(
@@ -235,30 +245,44 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
                     l10n.authAgreeTerms,
                     softWrap: true,
                     style: TextStyle(
-                      color: AppColors.black,
+                      color: colors.primary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
                       decoration: TextDecoration.underline,
+                      decorationColor: colors.primary,
                     ),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
           CommonButton(
             label: l10n.authSignUp,
-            btnColor: AppColors.black,
-            labelColor: AppColors.white,
+            btnColor: colors.primary,
+            labelColor: colors.onPrimary,
             onPressed: _isChecked ? _submit : null,
             isLoading: authState.isLoading || _isCheckingUsername,
           ),
           const SizedBox(height: 12),
-          CommonButton(
-            label: l10n.commonCancel,
-            btnColor: AppColors.white,
-            labelColor: AppColors.black,
-            onPressed: () => context.pop(),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              onPressed: () => context.pop(),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                side: BorderSide(color: strongLine, width: 1.2),
+                foregroundColor: colors.textPrimary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: Text(
+                l10n.commonCancel,
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+              ),
+            ),
           ),
-          const SizedBox(height: 20),
         ],
       ),
     );
@@ -266,6 +290,8 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
 
   void _showPolicyDialog() {
     final l10n = AppLocalizations.of(context);
+    final colors = Theme.of(context).extension<AppColorsExt>()!;
+
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
@@ -283,7 +309,10 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
                 children: [
                   Text(
                     l10n.termsServiceHeading,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(l10n.termsServiceBody),
@@ -292,7 +321,10 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
 
                   Text(
                     l10n.termsPrivacyHeading,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(l10n.termsPrivacyBody),
@@ -301,7 +333,10 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
 
                   Text(
                     l10n.termsSharedHeading,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(l10n.termsSharedBody),
@@ -310,7 +345,10 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
 
                   Text(
                     l10n.termsImportantHeading,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(l10n.termsImportantBody),
@@ -324,6 +362,12 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
                         value: _isChecked,
                         visualDensity: VisualDensity.compact,
                         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        activeColor: colors.primary,
+                        checkColor: colors.onPrimary,
+                        side: BorderSide(
+                          color: colors.textSecondary,
+                          width: 1.5,
+                        ),
                         onChanged: (value) {
                           // Update the actual form state.
                           setState(() {
@@ -353,6 +397,7 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
+              style: TextButton.styleFrom(foregroundColor: colors.primary),
               child: Text(l10n.commonClose),
             ),
           ],
