@@ -10,6 +10,7 @@ import 'package:salapify/features/authentication/data/repositories/auth_reposito
 import 'package:salapify/features/budget/data/services/budget_sync_service.dart';
 import 'package:salapify/features/settings/data/services/settings_sync_service.dart';
 import 'package:salapify/features/premium/data/services/entitlement_sync_service.dart';
+import 'package:salapify/features/authentication/presentation/controllers/guest_controller.dart';
 import 'package:salapify/firebase_options.dart';
 import 'package:salapify/router/routes.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -58,6 +59,7 @@ void main() async {
   final initialLocale = LocaleController.parse(
     prefs.getString(LocaleController.prefsKey),
   );
+  final initialGuest = prefs.getBool(GuestMode.prefsKey) ?? false;
 
   runApp(
     ProviderScope(
@@ -68,6 +70,7 @@ void main() async {
         localeControllerProvider.overrideWith(
           () => LocaleController(initialLocale),
         ),
+        guestModeProvider.overrideWith(() => GuestMode(initialGuest)),
       ],
       child: const MyApp(),
     ),
@@ -168,6 +171,11 @@ class _MyAppState extends ConsumerState<MyApp> {
   @override
   Widget build(BuildContext context) {
     ref.watch(syncTriggerProvider);
+    ref.listen(authStateChangesProvider, (_, next) {
+      if (next.value != null && ref.read(guestModeProvider)) {
+        ref.read(guestModeProvider.notifier).disable();
+      }
+    });
 
     return PeriodResetLifecycleObserver(
       child: MaterialApp.router(

@@ -294,7 +294,7 @@ class _FloatingNavBar extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     final bottomGap = math.max(20.0, bottomInset + 8);
-    debugPrint('bottom inset: $bottomInset');
+
     return MediaQuery.removePadding(
       context: context,
       removeBottom: true,
