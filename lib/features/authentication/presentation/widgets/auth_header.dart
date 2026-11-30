@@ -56,7 +56,7 @@ class AuthHeader extends StatelessWidget {
               Expanded(
                 child: DefaultTextStyle(
                   style: TextStyle(
-                    fontSize: 32,
+                    fontSize: 34,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.8,
                     color: colors.textPrimary,

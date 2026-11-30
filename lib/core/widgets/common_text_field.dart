@@ -47,8 +47,10 @@ class CommonTextField extends StatelessWidget {
     // Translucent style only on glass surfaces (auth card) in light mode.
     final glass = GlassScope.isActive(context) && !isDark;
     final fill = glass ? Colors.white.withValues(alpha: 0.38) : colors.surface;
-    final idleBorder =
-        glass ? Colors.white.withValues(alpha: 0.9) : colors.border;
+
+    final idleBorder = glass
+        ? colors.textPrimary.withValues(alpha: 0.55)
+        : colors.border;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +126,7 @@ class CommonTextField extends StatelessWidget {
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide(color: idleBorder, width: 1.5),
+              borderSide: BorderSide(color: idleBorder, width: 1.2),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),

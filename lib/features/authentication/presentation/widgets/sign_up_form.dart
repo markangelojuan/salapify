@@ -99,6 +99,10 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).extension<AppColorsExt>()!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final strongLine = isDark
+        ? colors.border
+        : colors.textPrimary.withValues(alpha: 0.55);
     final authState = ref.watch(authControllerProvider);
     ref.listen<AsyncValue<void>>(authControllerProvider, (_, state) {
       state.whenOrNull(
@@ -267,7 +271,7 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
               onPressed: () => context.pop(),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                side: BorderSide(color: colors.border),
+                side: BorderSide(color: strongLine, width: 1.2),
                 foregroundColor: colors.textPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -275,7 +279,7 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
               ),
               child: Text(
                 l10n.commonCancel,
-                style: const TextStyle(fontWeight: FontWeight.w600),
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
               ),
             ),
           ),

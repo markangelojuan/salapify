@@ -225,6 +225,10 @@ class _SignInFormState extends ConsumerState<SignInForm> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).extension<AppColorsExt>()!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final strongLine = isDark
+        ? colors.border
+        : colors.textPrimary.withValues(alpha: 0.55);
     final authState = ref.watch(authControllerProvider);
     final isEmailSignInLoading = authState.isLoading && !_isGoogleLoading;
 
@@ -349,7 +353,7 @@ class _SignInFormState extends ConsumerState<SignInForm> {
 
           Row(
             children: [
-              Expanded(child: Divider(color: colors.border)),
+              Expanded(child: Divider(color: strongLine)),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Text(
@@ -357,7 +361,7 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                   style: TextStyle(color: colors.textSecondary, fontSize: 13),
                 ),
               ),
-              Expanded(child: Divider(color: colors.border)),
+              Expanded(child: Divider(color: strongLine)),
             ],
           ),
           const SizedBox(height: 16),
@@ -390,7 +394,7 @@ class _SignInFormState extends ConsumerState<SignInForm> {
                   ),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: BorderSide(color: colors.border),
+                    side: BorderSide(color: strongLine, width: 1.2),
                     foregroundColor: colors.textPrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
