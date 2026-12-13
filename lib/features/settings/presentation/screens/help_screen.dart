@@ -22,18 +22,18 @@ class FaqSection {
 }
 
 List<FaqSection> buildSalapifyFaqs(AppLocalizations l10n) => [
-  FaqSection(
-    icon: Icons.rocket_launch_rounded,
-    title: l10n.faqSectionStarted,
-    entries: [
-      FaqEntry(question: l10n.faqStartedQ1, answer: l10n.faqStartedA1),
-    ],
-  ),
+  // FaqSection(
+  //   icon: Icons.rocket_launch_rounded,
+  //   title: l10n.faqSectionStarted,
+  //   entries: [
+  //     FaqEntry(question: l10n.faqStartedQ1, answer: l10n.faqStartedA1),
+  //   ],
+  // ),
   FaqSection(
     icon: Icons.pie_chart_rounded,
     title: l10n.faqSectionBudgeting,
     entries: [
-      FaqEntry(question: l10n.faqBudgetQ1, answer: l10n.faqBudgetA1),
+      // FaqEntry(question: l10n.faqBudgetQ1, answer: l10n.faqBudgetA1),
       FaqEntry(question: l10n.faqBudgetQ2, answer: l10n.faqBudgetA2),
       FaqEntry(question: l10n.faqBudgetQ3, answer: l10n.faqBudgetA3),
       FaqEntry(question: l10n.faqBudgetQ4, answer: l10n.faqBudgetA4),
@@ -43,10 +43,10 @@ List<FaqSection> buildSalapifyFaqs(AppLocalizations l10n) => [
     icon: Icons.receipt_long_rounded,
     title: l10n.faqSectionTransactions,
     entries: [
-      FaqEntry(question: l10n.faqTxQ1, answer: l10n.faqTxA1),
+      // FaqEntry(question: l10n.faqTxQ1, answer: l10n.faqTxA1),
       FaqEntry(question: l10n.faqTxQ2, answer: l10n.faqTxA2),
       FaqEntry(question: l10n.faqTxQ3, answer: l10n.faqTxA3),
-      FaqEntry(question: l10n.faqTxQ4, answer: l10n.faqTxA4),
+      // FaqEntry(question: l10n.faqTxQ4, answer: l10n.faqTxA4),
     ],
   ),
   FaqSection(
@@ -56,8 +56,8 @@ List<FaqSection> buildSalapifyFaqs(AppLocalizations l10n) => [
       FaqEntry(question: l10n.faqSplitQ1, answer: l10n.faqSplitA1),
       FaqEntry(question: l10n.faqSplitQ2, answer: l10n.faqSplitA2),
       FaqEntry(question: l10n.faqSplitQ3, answer: l10n.faqSplitA3),
-      FaqEntry(question: l10n.faqSplitQ4, answer: l10n.faqSplitA4),
-      FaqEntry(question: l10n.faqSplitQ5, answer: l10n.faqSplitA5),
+      // FaqEntry(question: l10n.faqSplitQ4, answer: l10n.faqSplitA4),
+      // FaqEntry(question: l10n.faqSplitQ5, answer: l10n.faqSplitA5),
       FaqEntry(question: l10n.faqSplitQ6, answer: l10n.faqSplitA6),
     ],
   ),
@@ -67,7 +67,7 @@ List<FaqSection> buildSalapifyFaqs(AppLocalizations l10n) => [
     entries: [
       FaqEntry(question: l10n.faqPeriodQ1, answer: l10n.faqPeriodA1),
       FaqEntry(question: l10n.faqPeriodQ2, answer: l10n.faqPeriodA2),
-      FaqEntry(question: l10n.faqPeriodQ3, answer: l10n.faqPeriodA3),
+      // FaqEntry(question: l10n.faqPeriodQ3, answer: l10n.faqPeriodA3),
     ],
   ),
   FaqSection(
@@ -75,7 +75,7 @@ List<FaqSection> buildSalapifyFaqs(AppLocalizations l10n) => [
     title: l10n.faqSectionNotifications,
     entries: [
       FaqEntry(question: l10n.faqNotifQ1, answer: l10n.faqNotifA1),
-      FaqEntry(question: l10n.faqNotifQ2, answer: l10n.faqNotifA2),
+      // FaqEntry(question: l10n.faqNotifQ2, answer: l10n.faqNotifA2),
     ],
   ),
 ];
