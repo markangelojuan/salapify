@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
+import 'package:salapify/core/extensions/network_timeout.dart';
 import 'package:salapify/core/theme/app_colors.dart';
 import 'package:salapify/features/notification/data/providers/notification_providers.dart';
 import 'package:salapify/features/notification/domain/entities/notification_entry.dart';
@@ -12,6 +13,7 @@ import 'package:salapify/features/split_bill/domain/entities/split_group.dart';
 import 'package:salapify/core/localization/locale_text.dart';
 import 'package:salapify/l10n/app_localizations.dart';
 import 'package:salapify/router/routes.dart';
+import 'package:salapify/core/widgets/common_snackbar.dart';
 
 class NotificationScreen extends ConsumerWidget {
   const NotificationScreen({super.key});
@@ -294,13 +296,15 @@ class _NotificationTile extends ConsumerWidget {
     final currentUser = ref.read(authRepositoryProvider).currentUser;
     if (currentUser == null) return;
 
-    SplitGroup? group;
+    final SplitGroup? group;
     try {
       group = await ref
           .read(splitBillRepositoryProvider)
-          .getGroup(entry.groupId);
-    } catch (_) {
-      group = null;
+          .getGroup(entry.groupId)
+          .withNetworkTimeout();
+    } catch (e) {
+      if (context.mounted) CommonSnackbar.showError(context, e);
+      return;
     }
 
     if (!context.mounted) return;
@@ -309,9 +313,7 @@ class _NotificationTile extends ConsumerWidget {
         group != null && group.memberIds.contains(currentUser.uid);
 
     if (!stillMember) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.notificationGroupUnavailable)),
-      );
+      CommonSnackbar.showWarning(context, l10n.notificationGroupUnavailable);
       return;
     }
 
