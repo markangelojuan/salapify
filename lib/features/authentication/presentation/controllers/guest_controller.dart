@@ -1,12 +1,27 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-part 'guest_controller.g.dart';
+class GuestMode extends Notifier<bool> {
+  GuestMode(this._initial);
 
-@Riverpod(keepAlive: true)
-class GuestMode extends _$GuestMode {
+  static const prefsKey = 'guest_mode';
+  final bool _initial;
+
   @override
-  bool build() => false;
+  bool build() => _initial;
 
-  void enable() => state = true;
-  void disable() => state = false;
+  Future<void> enable() async {
+    state = true;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(prefsKey, true);
+  }
+
+  Future<void> disable() async {
+    state = false;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(prefsKey);
+  }
 }
+
+final guestModeProvider =
+    NotifierProvider<GuestMode, bool>(() => GuestMode(false));

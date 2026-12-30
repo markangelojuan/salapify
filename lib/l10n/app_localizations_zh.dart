@@ -248,16 +248,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authPasswordPinLabel => '密碼 / PIN';
 
   @override
-  String get authPasswordPinHint => '輸入你的密碼 / PIN';
+  String get authPasswordPinHint => '輸入你的密碼';
 
   @override
   String get authPasswordMinLength => '至少 6 個字元';
 
   @override
-  String get authConfirmPasswordLabel => '確認密碼 / PIN';
+  String get authConfirmPasswordLabel => '確認密碼';
 
   @override
-  String get authConfirmPasswordHint => '再次輸入你的密碼 / PIN';
+  String get authConfirmPasswordHint => '再次輸入你的密碼';
 
   @override
   String get authConfirmPasswordRequired => '請確認你的密碼';
@@ -741,7 +741,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drawerDarkMode => '深色模式';
 
   @override
-  String get drawerHelp => '說明 / 常見問題';
+  String get drawerHelp => '說明';
 
   @override
   String get drawerLogout => '登出';
@@ -1750,20 +1750,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get faqSectionNotifications => '通知';
 
   @override
-  String get faqStartedQ1 => 'Salapify 可以做什麼？';
-
-  @override
-  String get faqStartedA1 =>
-      'Salapify 結合了預算追蹤與分帳功能。用「預算」分頁把資金分配到各個分類，用「交易」分頁記錄收入與支出，用「分帳」分頁和朋友或其他使用者結清共同費用，全部都在同一個地方。';
-
-  @override
-  String get faqBudgetQ1 => '如何建立預算分類？';
-
-  @override
-  String get faqBudgetA1 =>
-      '點選「預算」分頁上的 + 按鈕，輸入分類名稱（例如網路費或餐費），再設定分配金額。選擇是固定還是變動，並設定重複的頻率。填完其他欄位後，儲存你的分類即可。';
-
-  @override
   String get faqBudgetQ2 => '固定和變動有什麼不同？';
 
   @override
@@ -1784,13 +1770,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get faqBudgetA4 => '使用每月兩期的預算時，變淡的分類屬於另一半月。等到它們的半月開始時，就會自動恢復正常顯示。';
 
   @override
-  String get faqTxQ1 => '如何新增交易或收入？';
-
-  @override
-  String get faqTxA1 =>
-      '在「交易」分頁點選 +，即可新增支出或收入。新增收入時，請選擇是單次還是重複。重複的收入會在每個新週期開始時自動新增。';
-
-  @override
   String get faqTxQ2 => '交易會如何影響我的預算？';
 
   @override
@@ -1802,13 +1781,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get faqTxA3 => '前往「交易」分頁，向左滑動想刪除的收入或支出。如果出現確認提示，請確認刪除。';
-
-  @override
-  String get faqTxQ4 => '為什麼看不到上一個週期的交易？';
-
-  @override
-  String get faqTxA4 =>
-      '「預算」和「交易」分頁只會顯示目前週期的總額，依據你在設定中選擇的預算週期而定。這樣數字會專注在你還能掌控的部分。';
 
   @override
   String get faqSplitQ1 => '如何和朋友分帳？';
@@ -1828,20 +1800,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get faqSplitA3 => '如果你是群組成員，向左滑動該群組並選擇「退出」。這樣你會離開群組，但不會影響其他成員，群組仍會保留。';
-
-  @override
-  String get faqSplitQ4 => '可以在群組裡分享收據或聊天嗎？';
-
-  @override
-  String get faqSplitA4 =>
-      '可以。每個群組都有「動態」區，你可以傳訊息給成員，並分享照片（例如收據），帳單紀錄也會一併顯示在那裡。';
-
-  @override
-  String get faqSplitQ5 => '分帳會影響我的個人預算嗎？';
-
-  @override
-  String get faqSplitA5 =>
-      '不會。分帳與你的「預算」和「交易」分頁是分開的。如果想把已結清的帳單計入你的支出，請手動記錄成一筆交易。';
 
   @override
   String get faqSplitQ6 => '如何檢舉或封鎖群組裡的人？';
@@ -1865,23 +1823,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '現有的分類會轉換為符合新週期，並保留原本的金額。原本設定在特定半月的分類，之後會改為計入整個月（反之亦然），建議事後檢查是否有重複的項目。';
 
   @override
-  String get faqPeriodQ3 => '重複功能在每月兩期的預算中如何運作？';
-
-  @override
-  String get faqPeriodA3 => '重複的分類會在你指派的每個半月中重複出現。如果改成每月，同一個項目就會改為每個月重複一次。';
-
-  @override
   String get faqNotifQ1 => '「通知」分頁會顯示什麼？';
 
   @override
   String get faqNotifA1 => '你會看到分帳動態的更新，以及付款人對你的份額提出爭議或確認時的通知。';
-
-  @override
-  String get faqNotifQ2 => '可以關閉通知嗎？';
-
-  @override
-  String get faqNotifA2 =>
-      '可以。前往裝置的「設定」>「應用程式」> Salapify >「通知」，你可以完全關閉通知，或選擇想接收的通知類型。';
 
   @override
   String get languageChangeLaterHint => '你隨時可以在「設定」中變更。';

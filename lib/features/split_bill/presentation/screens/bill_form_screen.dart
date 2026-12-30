@@ -255,7 +255,6 @@ class _BillFormScreenState extends ConsumerState<BillFormScreen> {
       return;
     }
     Navigator.of(context).pop();
-    Navigator.of(context).pop();
   }
 
   Future<void> _delete() async {
@@ -373,7 +372,7 @@ class _BillFormScreenState extends ConsumerState<BillFormScreen> {
               AbsorbPointer(
                 absorbing: !canEdit,
                 child: Opacity(
-                  opacity: canEdit ? 1 : 0.6,
+                  opacity: canEdit ? 1 : 0.85,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -398,7 +397,7 @@ class _BillFormScreenState extends ConsumerState<BillFormScreen> {
                             AbsorbPointer(
                               absorbing: lockTotalAndSplit,
                               child: Opacity(
-                                opacity: lockTotalAndSplit ? 0.55 : 1,
+                                opacity: lockTotalAndSplit && canEdit ? 0.75 : 1,
                                 child: CommonTextField(
                                   controller: _totalController,
                                   icon: Icons.attach_money_rounded,
@@ -482,7 +481,7 @@ class _BillFormScreenState extends ConsumerState<BillFormScreen> {
                             AbsorbPointer(
                               absorbing: lockTotalAndSplit,
                               child: Opacity(
-                                opacity: lockTotalAndSplit ? 0.55 : 1,
+                                opacity: lockTotalAndSplit && canEdit ? 0.75 : 1,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [

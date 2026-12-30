@@ -2449,10 +2449,7 @@ final class $$BudgetCategoriesTableReferences
   static MultiTypedResultKey<$TransactionsTable, List<TransactionRow>>
   _transactionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.transactions,
-    aliasName: $_aliasNameGenerator(
-      db.budgetCategories.id,
-      db.transactions.categoryId,
-    ),
+    aliasName: 'budget_categories__id__transactions__category_id',
   );
 
   $$TransactionsTableProcessedTableManager get transactionsRefs {
@@ -2814,7 +2811,7 @@ class $$BudgetCategoriesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$BudgetCategoriesTable, BudgetCategoryRow>(table),
                   $$BudgetCategoriesTableReferences(db, table, e),
                 ),
               )
@@ -2827,10 +2824,11 @@ class $$BudgetCategoriesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (transactionsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       BudgetCategoryRow,
                       $BudgetCategoriesTable,
-                      TransactionRow
+                      TransactionRow,
+                      $TransactionsTable
                     >(
                       currentTable: table,
                       referencedTable: $$BudgetCategoriesTableReferences
@@ -2841,8 +2839,8 @@ class $$BudgetCategoriesTableTableManager
                             table,
                             p0,
                           ).transactionsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.categoryId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'category_id',
                       typedResults: items,
                     ),
                 ];
@@ -3161,7 +3159,16 @@ class $$IncomeSourcesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$IncomeSourcesTable, IncomeSourceRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $IncomeSourcesTable,
+                    IncomeSourceRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -3216,13 +3223,9 @@ final class $$TransactionsTableReferences
     extends BaseReferences<_$AppDatabase, $TransactionsTable, TransactionRow> {
   $$TransactionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $BudgetCategoriesTable _categoryIdTable(_$AppDatabase db) =>
-      db.budgetCategories.createAlias(
-        $_aliasNameGenerator(
-          db.transactions.categoryId,
-          db.budgetCategories.id,
-        ),
-      );
+  static $BudgetCategoriesTable _categoryIdTable(_$AppDatabase db) => db
+      .budgetCategories
+      .createAlias('transactions__category_id__budget_categories__id');
 
   $$BudgetCategoriesTableProcessedTableManager get categoryId {
     final $_column = $_itemColumn<String>('category_id')!;
@@ -3519,7 +3522,7 @@ class $$TransactionsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$TransactionsTable, TransactionRow>(table),
                   $$TransactionsTableReferences(db, table, e),
                 ),
               )
@@ -3771,7 +3774,16 @@ class $$UserEntitlementTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$UserEntitlementTable, UserEntitlementRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $UserEntitlementTable,
+                    UserEntitlementRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

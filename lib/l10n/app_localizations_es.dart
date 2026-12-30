@@ -263,16 +263,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get authPasswordPinLabel => 'Contraseña / PIN';
 
   @override
-  String get authPasswordPinHint => 'Ingresa tu contraseña / PIN';
+  String get authPasswordPinHint => 'Ingresa tu contraseña';
 
   @override
   String get authPasswordMinLength => 'Mínimo 6 caracteres';
 
   @override
-  String get authConfirmPasswordLabel => 'Confirmar contraseña / PIN';
+  String get authConfirmPasswordLabel => 'Confirmar contraseña';
 
   @override
-  String get authConfirmPasswordHint => 'Vuelve a ingresar tu contraseña / PIN';
+  String get authConfirmPasswordHint => 'Vuelve a ingresar tu contraseña';
 
   @override
   String get authConfirmPasswordRequired => 'Por favor confirma tu contraseña';
@@ -789,7 +789,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get drawerDarkMode => 'Modo oscuro';
 
   @override
-  String get drawerHelp => 'Ayuda / Preguntas frecuentes';
+  String get drawerHelp => 'Ayuda';
 
   @override
   String get drawerLogout => 'Cerrar sesión';
@@ -1822,20 +1822,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get faqSectionNotifications => 'Notificaciones';
 
   @override
-  String get faqStartedQ1 => '¿Qué hace Salapify?';
-
-  @override
-  String get faqStartedA1 =>
-      'Salapify combina el control de presupuesto con la división de cuentas. Usa la pestaña Presupuesto para repartir tu dinero en categorías, la pestaña Transacciones para registrar tus ingresos y gastos, y la pestaña Dividir cuentas para saldar gastos compartidos con amigos u otros usuarios, todo en un solo lugar.';
-
-  @override
-  String get faqBudgetQ1 => '¿Cómo creo una categoría de presupuesto?';
-
-  @override
-  String get faqBudgetA1 =>
-      'Toca el botón + en la pestaña Presupuesto. Escribe el nombre de la categoría, como Internet o Supermercado, y luego define su asignación. Elige si es Fijo o Variable y con qué frecuencia se repite. Completa los demás campos y guarda tu categoría.';
-
-  @override
   String get faqBudgetQ2 => '¿Cuál es la diferencia entre Fijo y Variable?';
 
   @override
@@ -1859,13 +1845,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las categorías atenuadas pertenecen a la otra mitad del periodo cuando usas el presupuesto quincenal. Volverán a verse con normalidad automáticamente cuando comience su mitad del periodo.';
 
   @override
-  String get faqTxQ1 => '¿Cómo añado una transacción o un ingreso?';
-
-  @override
-  String get faqTxA1 =>
-      'En la pestaña Transacciones, toca + para añadir un gasto o un ingreso. Para un ingreso, elige si es de Una sola vez o Recurrente. Los ingresos recurrentes se añaden automáticamente al inicio de cada nuevo periodo.';
-
-  @override
   String get faqTxQ2 => '¿Cómo afectan las transacciones a mi presupuesto?';
 
   @override
@@ -1878,14 +1857,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get faqTxA3 =>
       'Ve a la pestaña Transacciones y desliza hacia la izquierda el ingreso o gasto que quieras eliminar. Confirma la eliminación si se te pide.';
-
-  @override
-  String get faqTxQ4 =>
-      '¿Por qué no veo las transacciones del periodo anterior?';
-
-  @override
-  String get faqTxA4 =>
-      'Las pestañas Presupuesto y Transacciones solo muestran los totales del periodo actual, según el periodo de presupuesto que definiste en Ajustes. Así los números se centran en lo que todavía puedes controlar.';
 
   @override
   String get faqSplitQ1 => '¿Cómo divido una cuenta con mis amigos?';
@@ -1907,20 +1878,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get faqSplitA3 =>
       'Si eres miembro de un grupo, desliza hacia la izquierda sobre él y elige Salir. Así sales del grupo sin eliminarlo para los demás.';
-
-  @override
-  String get faqSplitQ4 => '¿Puedo compartir recibos o chatear con mi grupo?';
-
-  @override
-  String get faqSplitA4 =>
-      'Sí. Cada grupo tiene una sección de Actividad donde puedes enviar mensajes a los miembros y compartir fotos, como recibos, junto al historial de cuentas.';
-
-  @override
-  String get faqSplitQ5 => '¿Dividir cuentas afecta mi presupuesto personal?';
-
-  @override
-  String get faqSplitA5 =>
-      'No. Dividir cuentas está separado de tus pestañas Presupuesto y Transacciones. Si quieres que una cuenta saldada cuente en tus gastos, regístrala manualmente como una transacción.';
 
   @override
   String get faqSplitQ6 => '¿Cómo reporto o bloqueo a alguien de un grupo?';
@@ -1945,26 +1902,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las categorías existentes se convierten para ajustarse al nuevo periodo y conservan sus montos. Las categorías de una mitad específica pasarán a contar para el mes completo (o viceversa), así que revísalas después para detectar duplicados.';
 
   @override
-  String get faqPeriodQ3 =>
-      '¿Cómo funciona la recurrencia con el presupuesto quincenal?';
-
-  @override
-  String get faqPeriodA3 =>
-      'Una categoría recurrente se repite en cada mitad a la que la hayas asignado. Si cambias a Mensual, el mismo elemento simplemente se repite una vez al mes.';
-
-  @override
   String get faqNotifQ1 => '¿Qué aparece en la pestaña Notificaciones?';
 
   @override
   String get faqNotifA1 =>
       'Verás novedades sobre la actividad de Dividir cuentas, además de avisos cuando quien pagó disputa o confirma una de tus partes.';
-
-  @override
-  String get faqNotifQ2 => '¿Puedo desactivar las notificaciones?';
-
-  @override
-  String get faqNotifA2 =>
-      'Sí. Ve a los Ajustes de tu dispositivo > Aplicaciones > Salapify > Notificaciones, donde puedes desactivar las alertas por completo o elegir qué tipos de alertas quieres recibir.';
 
   @override
   String get languageChangeLaterHint =>

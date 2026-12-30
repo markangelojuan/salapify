@@ -787,7 +787,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get drawerDarkMode => 'Karanlık Mod';
 
   @override
-  String get drawerHelp => 'Yardım / SSS';
+  String get drawerHelp => 'Yardım';
 
   @override
   String get drawerLogout => 'Çıkış';
@@ -1808,20 +1808,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get faqSectionNotifications => 'Bildirimler';
 
   @override
-  String get faqStartedQ1 => 'Salapify ne işe yarar?';
-
-  @override
-  String get faqStartedA1 =>
-      'Salapify, bütçe takibini hesap bölmeyle birleştirir. Parayı kategorilere ayırmak için Bütçe sekmesini, gelir ve harcamalarını kaydetmek için İşlemler sekmesini, arkadaşlarınla veya diğer kullanıcılarla ortak masrafları hesaplaşmak için Hesabı Böl sekmesini kullan; hepsi tek yerde.';
-
-  @override
-  String get faqBudgetQ1 => 'Bütçe kategorisini nasıl oluştururum?';
-
-  @override
-  String get faqBudgetA1 =>
-      'Bütçe sekmesindeki + düğmesine dokun. İnternet Faturası veya Market gibi bir kategori adı gir, sonra ayrılacak tutarı belirle. Sabit mi Değişken mi olduğunu seç ve ne sıklıkla tekrarlanacağını ayarla. Kalan alanları doldur ve kategoriyi kaydet.';
-
-  @override
   String get faqBudgetQ2 => 'Sabit ile Değişken arasındaki fark nedir?';
 
   @override
@@ -1845,13 +1831,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ayda iki dönemli bütçe kullandığında soluk kategoriler dönemin diğer yarısına aittir. Kendi yarıları başladığında otomatik olarak yeniden belirginleşirler.';
 
   @override
-  String get faqTxQ1 => 'İşlem veya geliri nasıl eklerim?';
-
-  @override
-  String get faqTxA1 =>
-      'İşlemler sekmesinde gider veya gelir kaydı eklemek için + simgesine dokun. Gelir için Tek seferlik mi Tekrarlayan mı olduğunu seç. Tekrarlayan kayıtlar her yeni dönemin başında otomatik olarak eklenir.';
-
-  @override
   String get faqTxQ2 => 'İşlemler bütçemi nasıl etkiler?';
 
   @override
@@ -1866,14 +1845,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'İşlemler sekmesine git ve silmek istediğin gelir veya gideri sola kaydır. Sorulursa silme işlemini onayla.';
 
   @override
-  String get faqTxQ4 => 'Geçen dönemin işlemlerini neden görmüyorum?';
-
-  @override
-  String get faqTxA4 =>
-      'Bütçe ve İşlemler sekmeleri, Ayarlar’da belirlediğin bütçe dönemine göre yalnızca geçerli dönemin toplamlarını gösterir. Bu, rakamların hâlâ etkileyebileceğin şeylere odaklanmasını sağlar.';
-
-  @override
-  String get faqSplitQ1 => 'Arkadaşlarımla hesabı nasıl bölerim?';
+  String get faqSplitQ1 => 'How do I split a bill with friends?';
 
   @override
   String get faqSplitA1 =>
@@ -1892,21 +1864,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get faqSplitA3 =>
       'Bir grubun üyesiysen grubu sola kaydır ve Ayrıl’ı seç. Bu, grubu diğer herkes için silmeden seni gruptan çıkarır.';
-
-  @override
-  String get faqSplitQ4 =>
-      'Grubumla fiş paylaşabilir veya sohbet edebilir miyim?';
-
-  @override
-  String get faqSplitA4 =>
-      'Evet. Her grubun bir Etkinlik bölümü vardır; burada üyelere mesaj atabilir ve fiş gibi fotoğrafları hesap geçmişinin yanında paylaşabilirsin.';
-
-  @override
-  String get faqSplitQ5 => 'Hesabı Böl kişisel bütçemi etkiler mi?';
-
-  @override
-  String get faqSplitA5 =>
-      'Hayır. Hesabı Böl, Bütçe ve İşlemler sekmelerinden ayrı tutulur. Hesaplaşılmış bir hesabın harcamalarına sayılmasını istersen onu elle bir işlem olarak kaydet.';
 
   @override
   String get faqSplitQ6 =>
@@ -1931,25 +1888,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Mevcut kategoriler yeni döneme uyacak şekilde dönüştürülür ve tutarlarını korur. Belirli bir yarıya bağlı kategoriler artık tüm ayı kapsayacak (veya tam tersi); bu yüzden sonrasında yinelenenler olup olmadığını gözden geçir.';
 
   @override
-  String get faqPeriodQ3 => 'Tekrar, ayda iki dönemli bütçeyle nasıl çalışır?';
-
-  @override
-  String get faqPeriodA3 =>
-      'Tekrarlayan bir kategori, atadığın her yarıda yinelenir. Aylık döneme geçersen aynı öğe bunun yerine ayda bir kez tekrarlanır.';
-
-  @override
   String get faqNotifQ1 => 'Bildirimler sekmesinde neler görünür?';
 
   @override
   String get faqNotifA1 =>
       'Hesabı Böl etkinliklerine dair güncellemeleri ve ödeyen kişi paylarından birine itiraz ettiğinde ya da onayladığında gelen uyarıları görürsün.';
-
-  @override
-  String get faqNotifQ2 => 'Bildirimleri kapatabilir miyim?';
-
-  @override
-  String get faqNotifA2 =>
-      'Evet. Cihazının Ayarlar > Uygulamalar > Salapify > Bildirimler bölümüne git; buradan bildirimleri tamamen kapatabilir veya hangi tür uyarıları almak istediğini seçebilirsin.';
 
   @override
   String get languageChangeLaterHint =>

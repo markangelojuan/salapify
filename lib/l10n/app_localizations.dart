@@ -575,7 +575,7 @@ abstract class AppLocalizations {
   /// No description provided for @authPasswordPinHint.
   ///
   /// In en, this message translates to:
-  /// **'Enter your password / PIN'**
+  /// **'Enter your password'**
   String get authPasswordPinHint;
 
   /// No description provided for @authPasswordMinLength.
@@ -587,13 +587,13 @@ abstract class AppLocalizations {
   /// No description provided for @authConfirmPasswordLabel.
   ///
   /// In en, this message translates to:
-  /// **'Confirm Password / PIN'**
+  /// **'Confirm Password'**
   String get authConfirmPasswordLabel;
 
   /// No description provided for @authConfirmPasswordHint.
   ///
   /// In en, this message translates to:
-  /// **'Re-enter your password / PIN'**
+  /// **'Re-enter your password'**
   String get authConfirmPasswordHint;
 
   /// No description provided for @authConfirmPasswordRequired.
@@ -1487,7 +1487,7 @@ abstract class AppLocalizations {
   /// No description provided for @drawerHelp.
   ///
   /// In en, this message translates to:
-  /// **'Help / FAQ'**
+  /// **'Help'**
   String get drawerHelp;
 
   /// No description provided for @drawerLogout.
@@ -3092,30 +3092,6 @@ abstract class AppLocalizations {
   /// **'Notifications'**
   String get faqSectionNotifications;
 
-  /// No description provided for @faqStartedQ1.
-  ///
-  /// In en, this message translates to:
-  /// **'What does Salapify do?'**
-  String get faqStartedQ1;
-
-  /// No description provided for @faqStartedA1.
-  ///
-  /// In en, this message translates to:
-  /// **'Salapify combines budget tracking with bill splitting. Use the Budget tab to allocate money into categories, the Transactions tab to log your income and spending, and the Split Bills tab to settle shared expenses with friends or other users, all in one place.'**
-  String get faqStartedA1;
-
-  /// No description provided for @faqBudgetQ1.
-  ///
-  /// In en, this message translates to:
-  /// **'How do I create a budget category?'**
-  String get faqBudgetQ1;
-
-  /// No description provided for @faqBudgetA1.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the + button on the Budget tab. Enter a category name, such as Internet Bill or Groceries, then set its allocation. Choose whether it’s Fixed or Variable, and set how often it repeats. Fill in the remaining fields, then save your category.'**
-  String get faqBudgetA1;
-
   /// No description provided for @faqBudgetQ2.
   ///
   /// In en, this message translates to:
@@ -3152,18 +3128,6 @@ abstract class AppLocalizations {
   /// **'Dimmed categories belong to the other half of the period when you use bi-monthly budgeting. They’ll come back into focus automatically when their half of the period begins.'**
   String get faqBudgetA4;
 
-  /// No description provided for @faqTxQ1.
-  ///
-  /// In en, this message translates to:
-  /// **'How do I add a transaction or income?'**
-  String get faqTxQ1;
-
-  /// No description provided for @faqTxA1.
-  ///
-  /// In en, this message translates to:
-  /// **'From the Transactions tab, tap + to add an expense or income entry. For income, choose whether it’s One-time or Recurring. Recurring entries are added automatically at the start of each new period.'**
-  String get faqTxA1;
-
   /// No description provided for @faqTxQ2.
   ///
   /// In en, this message translates to:
@@ -3187,18 +3151,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to the Transactions tab and swipe left on the income or expense you want to remove. Confirm the deletion if you are prompted.'**
   String get faqTxA3;
-
-  /// No description provided for @faqTxQ4.
-  ///
-  /// In en, this message translates to:
-  /// **'Why don’t I see last period’s transactions?'**
-  String get faqTxQ4;
-
-  /// No description provided for @faqTxA4.
-  ///
-  /// In en, this message translates to:
-  /// **'The Budget and Transactions tabs only show totals for the current period, based on the budgeting period you set in Settings. This keeps the numbers focused on what you can still act on.'**
-  String get faqTxA4;
 
   /// No description provided for @faqSplitQ1.
   ///
@@ -3236,30 +3188,6 @@ abstract class AppLocalizations {
   /// **'If you’re a member of a group, swipe left on it and choose Leave. This removes you from the group without deleting it for everyone else.'**
   String get faqSplitA3;
 
-  /// No description provided for @faqSplitQ4.
-  ///
-  /// In en, this message translates to:
-  /// **'Can I share receipts or chat with my group?'**
-  String get faqSplitQ4;
-
-  /// No description provided for @faqSplitA4.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes. Every group has an Activity section where you can message members and share photos, such as receipts, alongside the bill history.'**
-  String get faqSplitA4;
-
-  /// No description provided for @faqSplitQ5.
-  ///
-  /// In en, this message translates to:
-  /// **'Do Split Bills affect my personal budget?'**
-  String get faqSplitQ5;
-
-  /// No description provided for @faqSplitA5.
-  ///
-  /// In en, this message translates to:
-  /// **'No. Split Bills is kept separate from your Budget and Transactions tabs. If you want a settled bill to count toward your spending, log it manually as a transaction.'**
-  String get faqSplitA5;
-
   /// No description provided for @faqSplitQ6.
   ///
   /// In en, this message translates to:
@@ -3296,18 +3224,6 @@ abstract class AppLocalizations {
   /// **'Existing categories are converted to match the new period and keep their amounts. Categories tied to a specific half will now count toward the full month (or vice versa), so review them afterward to check for duplicates.'**
   String get faqPeriodA2;
 
-  /// No description provided for @faqPeriodQ3.
-  ///
-  /// In en, this message translates to:
-  /// **'How does recurrence work with bi-monthly budgeting?'**
-  String get faqPeriodQ3;
-
-  /// No description provided for @faqPeriodA3.
-  ///
-  /// In en, this message translates to:
-  /// **'A recurring category repeats in every half you’ve assigned it to. If you switch to Monthly, the same item simply repeats once a month instead.'**
-  String get faqPeriodA3;
-
   /// No description provided for @faqNotifQ1.
   ///
   /// In en, this message translates to:
@@ -3319,18 +3235,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You’ll see updates on Split Bills activity, as well as alerts when a payer disputes or confirms one of your shares.'**
   String get faqNotifA1;
-
-  /// No description provided for @faqNotifQ2.
-  ///
-  /// In en, this message translates to:
-  /// **'Can I turn off notifications?'**
-  String get faqNotifQ2;
-
-  /// No description provided for @faqNotifA2.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes. Go to your device Settings > Apps > Salapify > Notifications, where you can turn off alerts entirely or choose which types of alerts you want to receive.'**
-  String get faqNotifA2;
 
   /// Hint shown under the title of the first-launch language picker
   ///
